@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { HealthPill } from "@/components/ui/HealthPill";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProjectMembersPanel } from "@/features/projects/ProjectMembersPanel";
+import { ProjectProgressBar } from "@/features/projects/ProjectProgressBar";
 import { FolderKanban } from "lucide-react";
 import * as projectsApi from "@/features/projects/api";
 
@@ -125,13 +126,7 @@ export function ProjectsPage() {
                 </p>
 
                 <div className="mt-4">
-                  <div className="mb-1.5 flex items-center justify-between text-xs text-text-muted">
-                    <span>Progress</span>
-                    <span className="font-mono">{p.progress}%</span>
-                  </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-bg-elevated">
-                    <div className="h-full rounded-full bg-seam" style={{ width: `${p.progress}%` }} />
-                  </div>
+                  <ProjectProgressBar projectId={p.id} />
                 </div>
 
                 <ProjectMembersPanel projectId={p.id} />
